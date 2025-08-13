@@ -1,0 +1,66 @@
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    .container-maior {
+      background-color: whitesmoke;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      margin: 100px auto;
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #004080;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #3070b0;
+    }
+
+    .esqueci-senha {
+      display: inline-block;
+      margin-top: 10px;
+      color: white;
+      background-color: #0258ae;
+      padding: 8px 16px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .esqueci-senha:hover {
+      background-color: #002142;
+    }
+  </style>
+
+  <div class="container-maior">
+    <img src="https://static.wixstatic.com/media/0b95ba_489d7e7835914a908f5e25d80058dbfc~mv2.gif" alt="Logo IPT"
+      width="150">
+    <h2>LOGIN</h2>
+    <form action="/api/v1/users/verifyCredentials" method="POST">
+      <input type="email" name="email" placeholder="E-mail" value="<%= email %>" readonly> <br>
+      <input type="password" name="password" placeholder="Senha" required> <br>
+      <a href="/forgotpassword" class="link" name="link">Esqueci minha senha</a> <br>
+      <br>
+      <button type="submit">Entrar
+      </button>
+    </form>
+  </div>

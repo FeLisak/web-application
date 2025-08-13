@@ -1,0 +1,40 @@
+<style>
+    <%- include('../css/button.css') %>
+</style>
+
+<% if (variant==='Default' ) { %>
+    <button id="<%= typeof id !== 'undefined' ? id : '' %>" type="<%= typeof type !== 'undefined' ? type : 'button' %>" class="btn default">
+        <%= placeholder %>
+    </button>
+<% } else if (variant==='Download' ) { %>
+    <button id="<%= typeof id !== 'undefined' ? id : '' %>" type="<%= typeof type !== 'undefined' ? type : 'button' %>" class="btn download" <% if (typeof onclick !=='undefined' ) { %> onclick="<%= onclick %>" <% } %>>
+        <i class="bi bi-download"></i>
+        <%= placeholder %>
+    </button>
+<% } else if (variant==='BackInitialPage' ) { %>
+    <button id="<%= typeof id !== 'undefined' ? id : '' %>" type="<%= typeof type !== 'undefined' ? type : 'button' %>" class="btn back-initial-page" <% if (typeof onclick !=='undefined' ) { %> onclick="<%= onclick %>" <% } %>>
+        <i class="bi bi-box-arrow-up-right"></i>
+        <%= placeholder %>
+    </button>
+<% } else if (variant==='Trash' ) { %>
+    <button id="<%= typeof id !== 'undefined' ? id : '' %>" type="<%= typeof type !== 'undefined' ? type : 'button' %>" class="btn trash" <% if (typeof onclick !=='undefined' ) { %> onclick="<%= onclick %>" <% } %>>
+        <i class="bi bi-trash"></i>
+        <%= placeholder %>
+    </button>
+<% } else if (variant==='RedBorder' ) { %>
+    <button id="<%= typeof id !== 'undefined' ? id : '' %>" type="<%= typeof type !== 'undefined' ? type : 'button' %>" class="btn red-border" <% if (typeof onclick !=='undefined' ) { %> onclick="<%= onclick %>" <% } %>>
+        <%= placeholder %>
+    </button>
+<% } else if (variant==='Red' ) { %>
+    <button id="<%= typeof id !== 'undefined' ? id : '' %>" type="<%= typeof type !== 'undefined' ? type : 'button' %>" class="btn red" <% if (typeof onclick !=='undefined' ) { %> onclick="<%= onclick %>" <% } %>>
+        <%= placeholder %>
+    </button>
+<% } else if (variant==='GreenBorder' ) { %>
+    <button id="<%= typeof id !== 'undefined' ? id : '' %>" type="<%= typeof type !== 'undefined' ? type : 'button' %>" class="btn green-border" <% if (typeof onclick !=='undefined' ) { %> onclick="<%= onclick %>" <% } %>>
+        <%= placeholder %>
+    </button>
+<% } else if (variant==='Green' ) { %>
+    <button id="<%= typeof id !== 'undefined' ? id : '' %>" type="<%= typeof type !== 'undefined' ? type : 'button' %>" class="btn green" <% if (typeof onclick !=='undefined' ) { %> onclick="<%= onclick %>" <% } %>>
+        <%= placeholder %>
+    </button>
+<% } %>

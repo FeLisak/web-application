@@ -1,0 +1,46 @@
+<style>
+    <%- include('../css/style.css') %>
+    <%- include('../css/buildingForm.css') %>
+</style>
+
+<div class="inspection-form-container">
+    <form action="<%= place ? `/api/v1/places/${place.id_place}` : '/api/v1/places/' %>" method="POST"
+        class="inspection-form" <%=place && isAdmin ? 'data-edit="true"' : '' %>
+        <%= place && !isAdmin ? 'data-view="true"' : '' %>
+            enctype="multipart/form-data">
+
+            <% if (place) { %>
+                <input type="hidden" name="id_place" value="<%= place.id_place %>">
+                <% } %>
+
+                    <%- include('../components/input', { variant: isAdmin || !place ? 'Default' : 'Unabled' ,
+                        type: 'text' , name: 'name' , placeholder: 'Título do Edifício' , value: place ?
+                        place.name_place : '' }) %>
+
+                        <%- include('../components/input', { variant: isAdmin || !place ? 'TextArea'
+                            : 'TextArea-Unabled' , name: 'description' , placeholder: 'Descrição' , value: place ?
+                            place.observation_place : '' }) %>
+
+                            <% if (inspectionId) { %>
+                                <input type="hidden" name="inspectionId" value="<%= inspectionId %>">
+                                <% } %>
+
+                                    <div class="buttons">
+                                        <div>
+                                            <%- include('../components/buttons.ejs', { variant: 'RedBorder' ,
+                                                placeholder: 'Cancelar' , type: 'button' , onclick:
+                                                `window.location.href='/buildings/${inspectionId}' ` }) %>
+                                        </div>
+                                        <% if (isAdmin || !place) { %>
+                                            <div>
+                                                <%- include('../components/buttons.ejs', { variant: 'Green' ,
+                                                    placeholder: place ? 'Salvar' : 'Criar' , type: 'submit' }) %>
+                                            </div>
+                                            <% } %>
+                                    </div>
+    </form>
+</div>
+
+<%- include('../components/toast.ejs') %>
+    <script src="/scripts/toast.js"></script>
+    <script src="/scripts/buildingForm.js"></script>

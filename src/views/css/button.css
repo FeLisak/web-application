@@ -1,0 +1,99 @@
+.btn {
+  display: inline-flex;
+  height: 35px;
+  padding: 20px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-base);
+  color: var(--colors-neutral-0);
+  cursor: pointer;
+  padding: 12px;
+  gap: 10px;
+  border: none;
+}
+
+.btn.default {
+  background: var(--colors-feedbacks-blue-100);
+}
+
+.btn.default:hover {
+  background: var(--colors-feedbacks-blue-50);
+}
+
+.btn.red {
+  background: var(--colors-feedbacks-red-100);
+}
+
+.btn.red:hover {
+  background: var(--colors-feedbacks-red-50);
+}
+
+.btn.red-border {
+  border: 2px solid var(--colors-feedbacks-red-100);
+  color: var(--colors-feedbacks-red-100);
+  background: none;
+  flex-direction: row;
+}
+
+.btn.red-border:hover {
+  background: var(--colors-feedbacks-red-100);
+  color: var(--colors-neutral-0);
+}
+
+.btn.green {
+  background: var(--colors-feedbacks-green-100);
+}
+
+.btn.green:hover {
+  background: var(--colors-feedbacks-green-50);
+}
+
+.btn.green-border {
+  border: 2px solid var(--colors-feedbacks-green-100);
+  color: var(--colors-feedbacks-green-100);
+  background: none;
+  flex-direction: row;
+}
+
+.btn.green-border:hover {
+  background: var(--colors-feedbacks-green-100);
+  color: var(--colors-neutral-0);
+}
+
+.btn.download {
+  flex-direction: row;
+  background: var(--colors-feedbacks-green-100);
+}
+
+.btn.download:hover {
+  background: var(--colors-feedbacks-green-50);
+}
+
+.btn.download .icon {
+  width: 26px;
+  align-self: stretch;
+  aspect-ratio: 1/1;
+}
+
+.btn.back-initial-page {
+  background: var(--colors-feedbacks-blue-100);
+  flex-direction: row;
+}
+
+.btn.back-initial-page:hover {
+  background: var(--colors-feedbacks-blue-50);
+}
+
+.btn.trash {
+  border: 2px solid var(--colors-brand-gray);
+  color: var(--colors-brand-gray);
+  background: none;
+  flex-direction: row;
+}
+
+.btn.trash:hover {
+  background: var(--colors-brand-gray);
+  color: var(--colors-neutral-0);
+}

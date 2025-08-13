@@ -1,0 +1,75 @@
+<% var p=typeof prefillPathology !=='undefined' && prefillPathology ? prefillPathology : {}; %>
+
+  <style>
+    <%- include('../css/style.css') %><%- include('../css/registerPathology.css') %>
+  </style>
+
+  <div class="register-container">
+    <div class="register-content">
+      <div class="register-title">
+        <a href="/pathologies/<%= roomId %>" style="color:inherit;text-decoration:none;">
+          <i class="bi bi-arrow-left-square" style="font-size:1.7rem;vertical-align:middle;"></i>
+        </a>
+        Registrar Patologia
+      </div>
+      <form id="registerPathologyForm" class="register-form" method="POST" <%=p && p.id_pathology ? 'data-edit="true"'
+        : '' %>>
+        <% if (p.id_pathology) { %>
+          <input type="hidden" name="id_pathology" value="<%= p.id_pathology %>">
+          <% } %>
+            <%- include('../components/input', { variant: 'Unabled' , type: 'text' ,
+              placeholder: 'Carregando Nome do Edifício...' , name: 'tower_pathology' , value: p.tower_pathology || ''
+              }) %>
+              <%- include('../components/input', { variant: 'Unabled' , type: 'text' ,
+                placeholder: 'Carregando Nome do Ambiente...' , name: 'ambiente' , value: p.ambiente || '' }) %>
+                <%- include('../components/input', { variant: 'Default' , type: 'text' , placeholder: 'Torre/Bloco' ,
+                  name: 'torre_bloco' , value: p.tower_pathology || '' }) %>
+                  <div class="register-row">
+                    <%- include('../components/dropdown', { variant: 'Default' , name: 'id_system' , id: 'systemSelect'
+                      , placeholder: 'Carregando Sistemas' , options: typeof systems !=='undefined' ? systems : [],
+                      value: p.id_system || '' , disabled: false, multiple: false }) %>
+                      <%- include('../components/dropdown', { variant: 'Unabled' , name: 'id_manifestation' ,
+                        id: 'manifestationSelect' , placeholder: 'Nome da Manifestação' , options: typeof manifestations
+                        !=='undefined' ? manifestations : [], value: p.id_manifestation || '' , disabled: true,
+                        multiple: false }) %>
+                  </div>
+                  <%- include('../components/input', { variant: 'TextArea' , name: 'description_pathology',
+                    placeholder: 'Descrição' , value: p.description_pathology || '' }) %>
+                    <% if (typeof user !=='undefined' && user && user.isAdmin) { %>
+                      <div class="register-photo-section">
+                        <div class="photo-upload">
+                          <i class="bi bi-paperclip"></i>
+                          <input type="file" name="photo" accept=".jpg,.png"
+                            style="opacity:0;position:absolute;width:100%;height:100%;left:0;top:0;cursor:pointer;"
+                            multiple onchange="previewImage(event)">
+                        </div>
+                        <div class="photo-info">
+                          <b>Fotografias</b>
+                          <span>(Formato .jpg ou .png máx 2mb cada)</span>
+                        </div>
+                        <% if (p.id_pathology) { %>
+                          <div id="saved-images-container"
+                            style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px;"></div>
+                          <% } %>
+                      </div>
+                      <% } %>
+                        <% if (p.id_pathology) { %>
+                          <div id="saved-images-container"
+                            style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px;"></div>
+                          <% } %>
+                              <div class="register-actions">
+                                <%- include('../components/buttons.ejs', { variant: 'RedBorder' ,
+                                  placeholder: 'Cancelar' , type: 'button' , onclick:
+                                  `window.location.href='/pathologies/${roomId}' ` }) %>
+                                  <%- include('../components/buttons.ejs', { variant: 'Green' , placeholder: 'Salvar' ,
+                                    type: 'submit' }) %>
+                              </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.roomId = <%- JSON.stringify(roomId) %>;
+    window.prefillPathology = <%- JSON.stringify(p) %>;
+  </script>
+  <script src="/scripts/registerPathology.js"></script>

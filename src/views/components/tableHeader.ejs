@@ -1,0 +1,30 @@
+<style>
+  <%- include('../css/tableHeader.css') %>
+</style>
+
+<%
+  const _sortId = typeof sortId !== 'undefined' ? sortId : null;
+  const _sortColumn = typeof sortColumn !== 'undefined' ? sortColumn : null;
+  const _hasStatus = typeof hasStatus !== 'undefined' ? hasStatus : false;
+%>
+
+<div class="table-header">
+  <div class="tab-col">
+    <% if (_sortId) { %>
+      <div class="category-content sortable" id="<%= _sortId %>" data-sort-direction="asc" data-sort-column="<%= _sortColumn %>">
+        <%= title %> <i class="bi bi-arrow-up"></i>
+      </div>
+    <% } else { %>
+      <div class="category-content">
+        <%= title %>
+      </div>
+    <% } %>
+  </div>
+  <% if (_hasStatus === true) { %>
+    <div class="tab-col">
+        Status
+    </div>
+  <% } %>
+</div>
+
+<script src="/scripts/tableHeader.js"></script>

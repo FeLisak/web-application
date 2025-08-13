@@ -1,0 +1,37 @@
+<style>
+    <%- include('../css/style.css') %>
+    <%- include('../css/forms.css') %>
+</style>
+
+<div class="inspection-form-container">
+    <div class="inspection-form-header">
+        <a href="/users">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h1>Criar Usuário</h1>
+    </div>
+    <form action="/api/v1/users/" method="POST" class="inspection-form">
+        <i class="bi bi-person-bounding-box"></i>
+
+        <%- include('../components/input', { variant:'Default', type: 'text' , name: 'name' , placeholder: 'Nome' ,
+            value: '' }) %>
+            <%- include('../components/input', { variant:'Default', type: 'text' , name: 'surname' ,
+                placeholder: 'Sobrenome' , value: '' }) %>
+                <%- include('../components/input', { variant:'Default', type: 'email' , name: 'email' ,
+                    placeholder: 'Email' , value: '' }) %>
+                    <%- include('../components/booleanButton')%>
+
+                        <div class="buttons">
+                            <div>
+                                <%- include('../components/buttons.ejs', { variant: 'RedBorder' ,
+                                    placeholder: 'Cancelar' , type: 'button' }) %>
+                            </div>
+                            <div>
+                                <%- include('../components/buttons.ejs', { variant: 'Green' , placeholder: 'Salvar' ,
+                                    type: 'submit' }) %>
+                            </div>
+                        </div>
+    </form>
+</div>
+
+<script src="/scripts/registerUser.js"></script>

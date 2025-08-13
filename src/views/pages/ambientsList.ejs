@@ -1,0 +1,45 @@
+<% var isAdmin=typeof isAdmin !=='undefined' ? isAdmin : (user && user.isAdmin); %>
+  <style>
+    <%- include('../css/style.css') %><%- include('../css/lists.css') %>
+  </style>
+
+  <div class="container">
+    <div class="content">
+      <div class="title">
+        <a href="/buildings/<%= inspectionId %>" style="color:inherit;text-decoration:none;">
+          <i class="bi bi-arrow-left-square" style="font-size:1.7rem;vertical-align:middle;"></i>
+        </a>
+        Lista de Ambientes
+      </div>
+      <div class="table-container">
+        <div class="search-input">
+          <%- include('../components/search', { hasStatus: false }) %>
+            <% if (isAdmin) { %>
+              <a href="/roomForm?placeId=<%= placeId %>">
+                <i class="bi bi-plus-circle"></i>
+              </a>
+              <% } %>
+        </div>
+        <div class="scrollable-table-content">
+          <%- include('../components/tableHeader', { title: 'Nome do Ambiente' , hasStatus: false,
+            sortId: 'sort-ambient-name' , sortColumn: 'data-name' }) %>
+            <div class="table-content" id="ambients-table-content">
+              <% rooms.forEach(function(room) { %>
+                <div class="ambient-row" data-name="<%= (room.name_room || '').toString().toLowerCase() %>"
+                  data-observation="<%= (room.observation_room || '').toString().toLowerCase() %>">
+                  <%- include('../components/tableAtribute', { title: room.name_room, description:
+                    room.observation_room, hasStatus: false, status: "None" , onClickAction:
+                    `window.location.href='/pathologies/${room.id_room}' `, room_id: room.id_room, placeId: placeId,
+                    showDownload: false, variant: !isAdmin ? 'Visualize' : 'Default' }) %>
+                </div>
+                <% }) %>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../components/confirmationPopUp', { id: "delete-confirm-popup" , cancelId: "popup-cancel-btn" ,
+    confirmId: "popup-confirm-btn" , entity: "ambiente" , onConfirm: "deleteSelectedAmbient()" }) %>
+
+    <script src="/scripts/ambientsList.js"></script>

@@ -1,0 +1,30 @@
+<style>
+  <%- include('../css/style.css') %>
+  <%- include('../css/input.css') %>
+</style>
+
+<% if (variant === 'Default') { %>
+  <input class="input-container" placeholder="<%= placeholder %>" name="<%= name %>"
+    value="<%= typeof value !== 'undefined' ? value : '' %>">
+<% } else if (variant === 'Unabled') { %>
+  <div class="input-content">
+    <input class="input-container unabled" placeholder="<%= placeholder %>" name="<%= name %>"
+      value="<%= typeof value !== 'undefined' ? value : '' %>">
+  </div>
+<% } else if (variant === 'TextArea') { %>
+  <div
+    class="editable-div"
+    contenteditable="true"
+    placeholder="<%= placeholder %>"
+    name="<%= name %>"
+    data-name="<%= name %>"
+  ><%= typeof value !== 'undefined' ? value : '' %></div>
+<% } else if (variant === 'TextArea-Unabled') { %>
+  <div
+    class="editable-div unabled"
+    contenteditable="false"
+    placeholder="<%= placeholder %>"
+    name="<%= name %>"
+    data-name="<%= name %>"
+  ><%= typeof value !== 'undefined' ? value : '' %></div>
+<% } %>

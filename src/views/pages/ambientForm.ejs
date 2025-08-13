@@ -1,0 +1,49 @@
+<% var isAdmin=typeof isAdmin !=='undefined' ? isAdmin : (user && user.isAdmin); %>
+    <style>
+        <%- include('../css/style.css') %><%- include('../css/ambientForm.css') %>
+    </style>
+
+    <div class="inspection-form-container">
+        <form action="<%= room ? `/api/v1/rooms/${room.id_room}` : '/api/v1/rooms/' %>" method="POST"
+            class="inspection-form" <%=room && isAdmin ? 'data-edit="true"' : '' %>
+            <%= room && !isAdmin ? 'data-view="true"' : '' %>
+                enctype="multipart/form-data">
+
+                <% if (room) { %>
+                    <input type="hidden" name="id_room" value="<%= room.id_room %>">
+                    <% } %>
+                        <% if (placeId) { %>
+                            <input type="hidden" name="placeId" value="<%= placeId %>">
+                            <% } %>
+
+                                <%- include('../components/input', { variant: isAdmin || !room ? 'Default' : 'Unabled' ,
+                                    type: 'text' , name: 'name' , placeholder: 'Título do Ambiente' , value: room ?
+                                    room.name_room : '' }) %>
+
+                                    <%- include('../components/input', { variant: isAdmin || !room ? 'TextArea'
+                                        : 'TextArea-Unabled' , name: 'description' , placeholder: 'Descrição' , value:
+                                        room ? room.observation_room : '' }) %>
+
+                                        <div class="buttons">
+                                            <div>
+                                                <%- include('../components/buttons.ejs', { variant: 'RedBorder' ,
+                                                    placeholder: 'Cancelar' , type: 'button' , onclick: placeId ?
+                                                    `window.location.href='/ambients/${placeId}' `
+                                                    : "window.history.back()" }) %>
+                                            </div>
+                                            <% if (isAdmin || !room) { %>
+                                                <div>
+                                                    <%- include('../components/buttons.ejs', { variant: 'Green' ,
+                                                        placeholder: room ? 'Salvar' : 'Criar' , type: 'submit' }) %>
+                                                </div>
+                                                <% } %>
+                                        </div>
+        </form>
+    </div>
+
+    <%- include('../components/toast.ejs') %>
+        <script src="/scripts/toast.js"></script>
+        <script>
+            window.placeId = "<%= placeId ? placeId : '' %>";
+        </script>
+        <script src="/scripts/ambientForm.js"></script>

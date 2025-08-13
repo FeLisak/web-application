@@ -1,0 +1,51 @@
+<style>
+  <%- include('../css/style.css') %>
+  <%- include('../css/lists.css') %>
+</style>
+
+<div class="container">
+  <div class="content">
+    <div class="title">
+      <a href="/admin" style="color:inherit;text-decoration:none;">
+        <i class="bi bi-arrow-left-square" style="font-size:1.7rem;vertical-align:middle;"></i>
+      </a>
+      Lista de Usuários
+    </div>
+    <div class="table-container">
+      <div class="search-input">
+        <%- include('../components/search', { hasStatus: false }) %>
+        <a href="/registerUser">
+          <i class="bi bi-plus-circle"></i>
+        </a>
+      </div>
+      <div class="scrollable-table-content">
+        <%- include('../components/tableHeader', { title: 'Nome do Usuário', hasStatus: false, sortId: 'sort-user-name', sortColumn: 'data-name' }) %>
+        <div class="table-content" id="users-table-content">
+          <% users.forEach(function(user) { %>
+            <div class="user-row"
+               data-name="<%= user.name_app_user.toLowerCase() %>"
+               data-surname="<%= user.surname_app_user.toLowerCase() %>"
+               data-email="<%= user.email_app_user.toLowerCase() %>">
+              <%- include('../components/tableAtribute', {
+                title: `${user.name_app_user} ${user.surname_app_user}`,
+                description: user.email_app_user,
+                hasStatus: false,
+                status: "None",
+                onClickAction: `window.location.href='/' `,
+                user_id: user.id_app_user
+              }) %>
+            </div>
+          <% }) %>
+          <%- include('../components/confirmationPopUp', { id: "delete-confirm-popup" ,
+            cancelId: "popup-cancel-btn" , confirmId: "popup-confirm-btn" , entity: "usuário" ,
+            onConfirm: "deleteSelectedUser()" }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../components/toast') %>
+
+<script src="/scripts/toast.js"></script>
+<script src="/scripts/usersList.js"></script>

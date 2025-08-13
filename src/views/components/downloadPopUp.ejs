@@ -1,0 +1,28 @@
+<link rel="stylesheet" href="../css/downloadPopUp.css" />
+
+<div id="<%= typeof id !== 'undefined' ? id : 'download-popup' %>" class="delete-confirm-popup" style="display: none">
+  <div class="popup-content">
+    <div class="popup-container">
+      <div class="popup-icon download-popup-icon">
+        <i class="bi bi-file-earmark-text"></i>
+      </div>
+      <div class="popup-message download-popup-message" id="popup-message">
+        <div class="download-popup-title">
+          Selecione abaixo o tipo de Arquivo que você deseja baixar.
+        </div>
+      </div>
+      <div class="download-popup-dropdown-wrapper">
+        <%- include('../components/dropdown', { id: 'download-type-select' , name: 'download-type' ,
+          placeholder: 'Selecione' , multiple:false, options: [ { value: 'pdf' , label: 'PDF' }, { value: 'xlsx' ,
+          label: 'Excel (.xlsx)' } ], value: '' , disabled: false }) %>
+      </div>
+    </div>
+    <div class="popup-buttons">
+      <%- include('../components/buttons', { placeholder: "Cancelar" , type: "button" , variant: "RedBorder" , id:
+        typeof cancelId !=='undefined' ? cancelId : "download-popup-cancel-btn" }) %>
+        <%- include('../components/buttons', { placeholder: "Baixar" , type: "button" , variant: "Download" , id: typeof
+          confirmId !=='undefined' ? confirmId : "download-popup-confirm-btn" , onclick: typeof onDownload
+          !=='undefined' ? onDownload : '' }) %>
+    </div>
+  </div>
+</div>

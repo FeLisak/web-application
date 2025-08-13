@@ -1,0 +1,45 @@
+<% var isAdmin=typeof isAdmin !=='undefined' ? isAdmin : (user && user.isAdmin); %>
+  <style>
+    <%- include('../css/style.css') %><%- include('../css/lists.css') %>
+  </style>
+
+  <div class="container">
+    <div class="content">
+      <div class="title">
+        <a href="/inspections" style="color:inherit;text-decoration:none;">
+          <i class="bi bi-arrow-left-square" style="font-size:1.7rem;vertical-align:middle;"></i>
+        </a>
+        Lista de Edifícios
+      </div>
+      <div class="table-container">
+        <div class="search-input">
+          <%- include('../components/search', { hasStatus: false }) %>
+            <% if (isAdmin) { %>
+              <a href="/placeForm?inspectionId=<%= inspectionId %>">
+                <i class="bi bi-plus-circle"></i>
+              </a>
+              <% } %>
+        </div>
+        <div class="scrollable-table-content">
+          <%- include('../components/tableHeader', { title: 'Nome do Edifício' , hasStatus: false,
+            sortId: 'sort-building-name' , sortColumn: 'data-name' }) %>
+            <div class="table-content" id="buildings-table-content">
+              <% places.forEach(function(building) { %>
+                <div class="building-row" data-name="<%= (building.name_place || '').toString().toLowerCase() %>"
+                  data-observation="<%= (building.observation_place || '').toString().toLowerCase() %>">
+                  <%- include('../components/tableAtribute', { title: building.name_place, description:
+                    building.observation_place, hasStatus: false, status: "None" , onClickAction:
+                    `window.location.href='/ambients/${building.id_place}' `, building_id: building.id_place,
+                    inspectionId: inspectionId, showDownload: false, variant: !isAdmin ? 'Visualize' : 'Default' }) %>
+                </div>
+                <% }) %>
+                  <%- include('../components/confirmationPopUp', { id: "delete-confirm-popup" ,
+                    cancelId: "popup-cancel-btn" , confirmId: "popup-confirm-btn" , entity: "prédio" ,
+                    onConfirm: "deleteSelectedBuilding()" }) %>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/buildingsList.js"></script>

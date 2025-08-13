@@ -1,0 +1,67 @@
+<style>
+  <%- include('../css/style.css') %>
+  <%- include('../css/tableAtribute.css') %>
+</style>
+
+<div class="table-attribute">
+  <div class="inspection-content">
+    <div class="inspection-title" onclick="<%= onClickAction %>">
+      <%= title %>
+    </div>
+    <div class="inspection-description"><%= description %></div>
+  </div>
+  <div class="inspection-actions">
+    <% if (hasStatus === true) { %> <% if (status==='A Fazer' ) { %>
+    <span class="inspection-status afazer">A Fazer</span>
+    <% } else if (status === 'Fazendo') { %>
+    <span class="inspection-status fazendo">Fazendo</span>
+    <% } else if (status === 'Concluído') { %>
+    <span class="inspection-status concluido">Concluído</span>
+    <% } else { %>
+    <span class="inspection-status outro"> <%= status %> </span>
+    <% } %> <% } %>
+    <button class="dots-btn">
+      <i class="bi bi-three-dots-vertical"></i>
+    </button>
+
+    <div class="popup-menu">
+      <% if (typeof variant !== 'undefined' && variant === 'Visualize') { %>
+        <button class="popup-option edit-btn"
+          <% if (typeof inspection_id !== 'undefined' && inspection_id) { %> data-inspection-id="<%= inspection_id %>" <% } %>
+          <% if (typeof building_id !== 'undefined' && building_id) { %> data-building-id="<%= building_id %>" <% } %>
+          <% if (typeof room_id !== 'undefined' && room_id) { %> data-ambient-id="<%= room_id %>" <% } %>
+          <% if (typeof inspectionId !== 'undefined' && inspectionId) { %> data-inspection-id="<%= inspectionId %>" <% } %>>
+          <i class="bi bi-eye"></i> Visualizar
+        </button>
+      <% } else { %>
+      <button class="popup-option edit-btn"
+        <% if (typeof inspection_id !== 'undefined' && inspection_id) { %> data-inspection-id="<%= inspection_id %>" <% } %>
+        <% if (typeof building_id !== 'undefined' && building_id) { %> data-building-id="<%= building_id %>" <% } %>
+        <% if (typeof pathology_id !== 'undefined' && pathology_id) { %> data-pathology-id="<%= pathology_id %>" <% } %>
+        <% if (typeof room_id !== 'undefined' && room_id) { %> data-room-id="<%= room_id %>" <% } %>
+        <% if (typeof placeId !== 'undefined' && placeId) { %> data-place-id="<%= placeId %>" <% } %>
+        <% if (typeof inspectionId !== 'undefined' && inspectionId) { %> data-inspection-id="<%= inspectionId %>" <% } %>>
+        <i class="bi bi-pencil"></i> Editar
+      </button>
+      <% if (typeof showDownload !== 'undefined' && showDownload) { %>
+        <button 
+          class="popup-option download-btn"
+          <% if (typeof inspection_id !== 'undefined' && inspection_id) { %> data-inspection-id="<%= inspection_id %>" <% } %>
+        >
+          <i class="bi bi-download"></i> Baixar Relatório
+        </button>
+      <% } %>
+      <button class="popup-option delete delete-btn"
+        <% if (typeof user_id !== 'undefined' && user_id) { %> data-user-id="<%= user_id %>" <% } %>
+        <% if (typeof inspection_id !== 'undefined' && inspection_id) { %> data-inspection-id="<%= inspection_id %>" <% } %>
+        <% if (typeof building_id !== 'undefined' && building_id) { %> data-building-id="<%= building_id %>" <% } %>
+        <% if (typeof room_id !== 'undefined' && room_id) { %> data-room-id="<%= room_id %>" <% } %>
+        <% if (typeof pathology_id !== 'undefined' && pathology_id) { %> data-pathology-id="<%= pathology_id %>" <% } %>>
+        <i class="bi bi-trash"></i> Excluir
+      </button>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script src="/scripts/tableAtribute.js"></script>

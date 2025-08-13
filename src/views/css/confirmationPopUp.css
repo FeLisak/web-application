@@ -1,0 +1,63 @@
+.delete-confirm-popup {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-confirm-popup[style*="display: flex"] {
+  display: flex !important;
+}
+
+.delete-confirm-popup .popup-content {
+  background: var(--colors-neutral-0);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px 16px 24px;
+  box-shadow: var(--shadow-level-1);
+  text-align: center;
+  min-width: 350px;
+  max-width: 95vw;
+  min-height: 0;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1000;
+}
+
+.popup-icon {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.popup-icon i {
+  font-size: 8rem !important;
+  color: var(--colors-feedbacks-yellow-100);
+  line-height: 1;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.popup-message {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--colors-neutral-8);
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.popup-buttons .btn {
+  min-width: 120px;
+  font-size: 1.1rem;
+}

@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Calibri:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --spacing-025: 4px;
+  --spacing-05: 8px;
+  --spacing-075: 16px;
+  --spacing-1: 24px;
+  --spacing-15: 32px;
+  --spacing-2: 40px;
+  --spacing-3: 48px;
+  --spacing-4: 56px;
+  --spacing-5: 64px;
+  --spacing-6: 72px;
+  --spacing-7: 80px;
+  --spacing-8: 96px;
+  --spacing-9: 104px;
+  --spacing-10: 112px;
+  --spacing-11: 128px;
+  --spacing-12: 160px;
+  --font-family-highlight: Montserrat;
+  --font-family-base: Calibri, sans-serif;
+  --font-weight-bold: 700;
+  --font-weight-medium: 600;
+  --font-weight-regular: 400;
+  --font-size-giant: 80px;
+  --font-size-display: 64px;
+  --font-size-xxxl: 52px;
+  --font-size-xxl: 40px;
+  --font-size-xl: 32px;
+  --font-size-lg: 24px;
+  --font-size-md: 20px;
+  --font-size-sm: 18px;
+  --font-size-xs: 16px;
+  --font-size-xxs: 14px;
+  --font-size-xxxs: 12px;
+  --radius-xs: 4px;
+  --radius-base: 8px;
+  --radius-lg: 16px;
+  --radius-full: 24px;
+}
+
+body[data-theme="light"] {
+  --colors-brand-dark-blue: #00558c;
+  --colors-brand-light-blue: #00b5e2;
+  --colors-brand-gray: #75787b;
+  --colors-feedbacks-blue-50: rgba(0, 85, 140, 0.5);
+  --colors-feedbacks-blue-100: #00558c;
+  --colors-feedbacks-green-50: rgba(76, 175, 80, 0.5);
+  --colors-feedbacks-green-100: #4caf50;
+  --colors-feedbacks-yellow-50: rgba(255, 200, 69, 0.5);
+  --colors-feedbacks-yellow-100: #ffc845;
+  --colors-feedbacks-red-50: rgba(214, 69, 65, 0.5);
+  --colors-feedbacks-red-100: #d64541;
+  --colors-neutral-0: #ffffff;
+  --colors-neutral-1: #f7fafc;
+  --colors-neutral-2: #e3eef5;
+  --colors-neutral-3: #c2d4e0;
+  --colors-neutral-4: #99b4c6;
+  --colors-neutral-5: #6f8fa7;
+  --colors-neutral-6: #4b647c;
+  --colors-neutral-7: #334152;
+  --colors-neutral-8: #1f2833;
+  --shadow-level-1: 0px 4px 8px 0px #2229261f;
+  --shadow-level-2: 0px 8px 24px 0px #2229261f;
+  --shadow-level-3: 0px 16px 24px 0px #2229261f;
+  --shadow-level-4: 0px 16px 48px 0px #22292629;
+}
+
+body[data-theme="dark"] {
+  --colors-brand-dark-blue: #00558c;
+  --colors-brand-light-blue: #00b5e2;
+  --colors-brand-gray: #75787b;
+  --colors-feedbacks-blue-50: #00558c;
+  --colors-feedbacks-blue-100: rgba(0, 85, 140, 0.5);
+  --colors-feedbacks-green-50: #4caf50;
+  --colors-feedbacks-green-100: rgba(76, 175, 80, 0.5);
+  --colors-feedbacks-yellow-50: #ffc845;
+  --colors-feedbacks-yellow-100: rgba(255, 200, 69, 0.5);
+  --colors-feedbacks-red-50: #d64541;
+  --colors-feedbacks-red-100: rgba(214, 69, 65, 0.5);
+  --colors-neutral-0: #1f2833;
+  --colors-neutral-1: #334152;
+  --colors-neutral-2: #4b647c;
+  --colors-neutral-3: #6f8fa7;
+  --colors-neutral-4: #99b4c6;
+  --colors-neutral-5: #c2d4e0;
+  --colors-neutral-6: #e3eef5;
+  --colors-neutral-7: #f7fafc;
+  --colors-neutral-8: #ffffff;
+  --shadow-level-1: 0px 4px 8px 0px #0f1211;
+  --shadow-level-2: 0px 8px 24px 0px #0f1211;
+  --shadow-level-3: 0px 16px 24px 0px #0f1211;
+  --shadow-level-4: 0px 16px 48px 0px #0f1211;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-base);
+  line-height: 1.6;
+  background-color: var(--colors-neutral-0);
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  padding-top: 80px;
+}

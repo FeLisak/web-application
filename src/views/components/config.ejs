@@ -1,0 +1,153 @@
+<style>
+    <%- include('../css/config.css') %>
+</style>
+
+<% if (variant==='Default' ) { %>
+    <div class="config">
+        <div class="config-header">
+            <% if (type==='Systems' ) { %>
+                <i class="bi bi-clipboard-data"></i>
+                <p>Sistemas</p>
+                <% } else if (type==='Status' ) { %>
+                    <i class="bi bi-kanban"></i>
+                    <p>Status da Inspeção</p>
+                    <% } else if (type==='InspectioType' ) { %>
+                        <i class="bi bi-house-door"></i>
+                        <p>Tipos de Inspeção</p>
+                        <% } %>
+        </div>
+        <div class="container">
+            <div class="content">
+                <input type="text" class="input-text" value="Teste" readonly>
+                <button class="none" type="button""><i
+                            class=" bi bi-x"></i></button>
+            </div>
+            <form class="content" method="POST">
+                <input type="text" class="input-text" name="novoSistema"
+                    placeholder='Digite e clique no ícone ao lado para adicionar' required>
+                <button class="none" type="submit"><i class="bi bi-plus-circle"></i></button>
+            </form>
+        </div>
+        <div class="buttons">
+            <%- include('../components/buttons.ejs', { variant: 'RedBorder' , placeholder: 'Cancelar' , type: 'button'
+                }) %>
+                <%- include('../components/buttons.ejs', { variant: 'Green' , placeholder: 'Salvar' , type: 'submit' })
+                    %>
+        </div>
+    </div>
+    <% } else if (variant==='DropdownForm' ) { %>
+        <script>
+            function openAccordion(id) {
+                document.querySelectorAll('.accordion-content').forEach(function (content) {
+                    content.style.display = 'none';
+                });
+                document.querySelectorAll('[id^="text-accordion-title-"]').forEach(function (title) {
+                    title.style.display = 'inline';
+                });
+                document.querySelectorAll('.accordion-arrow').forEach(function (icon) {
+                    icon.classList.remove('bi-chevron-up');
+                    icon.classList.add('bi-chevron-down');
+                });
+
+                const content = document.getElementById('accordion-content-' + id);
+                const title = document.getElementById('text-accordion-title-' + id);
+                const icon = content.previousElementSibling.querySelector('.accordion-arrow');
+                content.style.display = 'block';
+                if (icon) {
+                    icon.classList.remove('bi-chevron-down');
+                    icon.classList.add('bi-chevron-up');
+                }
+                if (title) {
+                    title.style.display = 'none';
+                }
+            }
+
+            function closeAccordion(id) {
+                const content = document.getElementById('accordion-content-' + id);
+                const title = document.getElementById('text-accordion-title-' + id);
+                const icon = content.previousElementSibling.querySelector('.accordion-arrow');
+                content.style.display = 'none';
+                if (icon) {
+                    icon.classList.remove('bi-chevron-up');
+                    icon.classList.add('bi-chevron-down');
+                }
+                if (title) {
+                    title.style.display = 'inline';
+                }
+            }
+        </script>
+
+        <div class="manifestation-form">
+            <div class="manifestation-header">
+                <i class="bi bi-bricks"></i>
+                <p>Manifestações</p>
+                <button class="none" type="button"><i class="bi bi-plus-circle"></i></button>
+            </div>
+            <div class="accordion-section">
+                <div class="accordion-title" onclick="openAccordion('1')">
+                    <span id="text-accordion-title-1">Título da Manifestação</span>
+                    <i class="bi bi-chevron-down accordion-arrow"></i>
+                </div>
+                <div class="accordion-content" id="accordion-content-1" style="display:none;">
+                    <span class="edit-info">*Aberto para edição</span>
+                    <form method="POST">
+                        <input type="text" class="input-text" name="titulo" placeholder="Título da Manifestação"
+                            value="" required>
+                        <textarea class="input-textarea" name="descricao" placeholder="Descrição" required></textarea>
+                        <select class="input-select" name="sistema" required>
+                            <option value="">Sistema</option>
+                            <option value=""></option>
+                        </select>
+                        <span class="save-warning">*Certifique-se de salvar suas alterações.</span>
+                        <div class="buttons">
+                            <div>
+                                <%- include('../components/buttons.ejs', { variant: 'Trash' , placeholder: 'Deletar' ,
+                                    type: 'button' , icon: 'bi-trash' }) %>
+                            </div>
+                            <div>
+                                <%- include('../components/buttons.ejs', { variant: 'RedBorder' ,
+                                    placeholder: 'Cancelar' , type: 'button' , onclick: "closeAccordion('1')" }) %>
+                            </div>
+                            <div>
+                                <%- include('../components/buttons.ejs', { variant: 'Green' , placeholder: 'Salvar' ,
+                                    type: 'submit' }) %>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="accordion-section">
+                <div class="accordion-title" onclick="openAccordion('2')">
+                    <span id="text-accordion-title-2">Título da Manifestação</span>
+                    <i class="bi bi-chevron-down accordion-arrow"></i>
+                </div>
+                <div class="accordion-content" id="accordion-content-2" style="display:none;">
+                    <span class="edit-info">*Aberto para edição</span>
+                    <form method="POST">
+                        <input type="text" class="input-text" name="titulo" placeholder="Título da Manifestação"
+                            value="" required>
+                        <textarea class="input-textarea" name="descricao" placeholder="Descrição" required></textarea>
+                        <select class="input-select" name="sistema" required>
+                            <option value="">Sistema</option>
+                            <option value=""></option>
+                        </select>
+                        <span class="save-warning">*Certifique-se de salvar suas alterações.</span>
+                        <div class="buttons">
+                            <div>
+                                <%- include('../components/buttons.ejs', { variant: 'Trash' , placeholder: 'Deletar' ,
+                                    type: 'button' , icon: 'bi-trash' }) %>
+                            </div>
+                            <div>
+                                <%- include('../components/buttons.ejs', { variant: 'RedBorder' ,
+                                    placeholder: 'Cancelar' , type: 'button' , onclick: "closeAccordion('2')" }) %>
+                            </div>
+                            <div>
+                                <%- include('../components/buttons.ejs', { variant: 'Green' , placeholder: 'Salvar' ,
+                                    type: 'submit' }) %>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <% } %>

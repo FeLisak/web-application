@@ -1,0 +1,33 @@
+.popup-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.download-popup-icon i {
+  font-size: 5rem;
+  color: var(--colors-neutral-3);
+}
+
+.download-popup-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+  color: var(--colors-neutral-8);
+}
+
+.download-popup-message {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.download-popup-dropdown-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 200px;
+}

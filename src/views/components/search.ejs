@@ -1,0 +1,30 @@
+<style>
+    <%- include('../css/style.css') %>
+    <%- include('../css/search.css') %>
+  </style>
+<div class="search-wrapper">
+  <i class="bi bi-search search-icon"></i>
+  <% if (!hasStatus) { %>
+    <input id="user-search" class="input-container search" placeholder="Pesquisar" autocomplete="off">
+    <% } else if (hasStatus) { %>
+      <input id="user-search" class="input-container search hasStatus" placeholder="Pesquisar" autocomplete="off">
+    <div class="status-filter-dropdown">
+      <button id="status-filter-btn" type="button" class="filter-btn-rounded">
+        <i class="bi bi-filter"></i>
+      </button>
+      <ul id="status-filter-menu" class="dropdown-menu">
+        <li>
+          <a class="dropdown-item selected" href="#" data-value="">
+            <i class="bi bi-check-lg check-icon"></i>
+            Todos
+          </a>
+        </li>
+      </ul>
+    </div>
+  <% } %>
+</div>
+
+<script>
+  window.hasStatus = <%= !!hasStatus %>;
+</script>
+<script src="/scripts/search.js"></script>

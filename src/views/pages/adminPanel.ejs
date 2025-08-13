@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/adminPanel.css" />
+
+<div class="container">
+    <h1>Bem-vindo, <%= user.name %>!</h1>
+    <div class="card-container">
+        <div class="card" onclick="window.location.href='/users'">
+            <div class="card-header blue">Usuários</div>
+            <p>Aqui você encontra todos os usuários cadastrados em seu banco de dados.</p>
+            <div class="card-icon"><i class="bi bi-people"></i></div>
+        </div>
+
+        <div class="card" onclick="window.location.href='/inspections'">
+            <div class="card-header dark-blue">Inspeções</div>
+            <p>Aqui você encontra todas as inspeções criadas em seu banco de dados.</p>
+            <div class="card-icon"><i class="bi bi-building"></i></div>
+        </div>
+
+        <div class="card" onclick="window.location.href='/'">
+            <div class="card-header gray">Configurações Gerais</div>
+            <p>Aqui você encontra todos os usuários cadastrados em seu banco de dados.</p>
+            <div class="card-icon"><i class="bi bi-gear"></i></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+<style>
+  <%- include('../css/style.css') %><%- include('../css/lists.css') %>
+</style>
+
+<div class="container">
+  <div class="content">
+    <div class="title">
+      <a href="/ambients/<%= placeId %>" style="color:inherit;text-decoration:none;">
+        <i class="bi bi-arrow-left-square" style="font-size:1.7rem;vertical-align:middle;"></i>
+      </a>
+      Lista de Patológias
+    </div>
+    <div class="table-container">
+      <div class="search-input">
+        <%- include('../components/search', { hasStatus: false }) %>
+          <a href="/registerPathology/<%= roomId %>">
+            <i class="bi bi-plus-circle"></i>
+          </a>
+      </div>
+      <div class="scrollable-table-content">
+        <%- include('../components/tableHeader', { title: 'Manifestação Patológica' , hasStatus: false,
+          sortId: 'sort-pathology-header' , sortColumn: 'data-header' }) %>
+          <div class="table-content" id="pathologies-table-content">
+            <% pathologies.forEach(function(pathology) { %>
+              <div class="pathology-row" data-header="<%= pathology.tower_pathology.toLowerCase() %>"
+                data-description="<%= pathology.description_pathology.toLowerCase() %>">
+                <%- include('../components/tableAtribute', { title: pathology.tower_pathology, description:
+                  pathology.description_pathology, hasStatus: false, status: "None" , onClickAction:
+                  `window.location.href='/registerPathology/${roomId}?id_pathology=${pathology.id_pathology}' `,
+                  pathology_id: pathology.id_pathology, room_id: roomId }) %>
+              </div>
+              <% }) %>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../components/confirmationPopUp', { id: "delete-confirm-popup" , cancelId: "popup-cancel-btn" ,
+  confirmId: "popup-confirm-btn" , entity: "patologia" }) %>
+
+  <script src="/scripts/pathologiesList.js"></script>

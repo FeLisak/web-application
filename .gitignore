@@ -1,0 +1,14 @@
+.DS_Store
+assets/.DS_Store
+documentos/.DS_Store
+src/.DS_Store
+src/node_modules/
+src/package-lock.json
+src/.env
+.env
+node_modules/
+package.json
+package-lock.json
+src/coverage/
+.vscode/
+src/uploads/

@@ -1,0 +1,18 @@
+<style>
+  <%- include('../css/user-menu.css') %>
+</style>
+
+<div class="user-menu<%= typeof variant !== 'undefined' && variant ? ' ' + variant : '' %>">
+  <% items.forEach(function(item) { %>
+    <button
+      type="button"
+      class="user-menu-item<%= item.danger ? ' danger' : '' %>"
+      onclick="<%= item.onclick || '' %>"
+    >
+      <% if (item.icon) { %>
+        <i class="bi <%= item.icon %> user-menu-icon"></i>
+      <% } %>
+      <span><%= item.text %></span>
+    </button>
+  <% }); %>
+</div>

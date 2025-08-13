@@ -1,0 +1,37 @@
+<style>
+    <%- include('../css/confirmationPopUp.css') %>
+</style>
+
+<div id="<%= typeof id !== 'undefined' ? id : 'delete-confirm-popup' %>" class="delete-confirm-popup"
+    style="display:none;">
+    <div class="popup-content">
+        <div class="popup-icon">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <div class="popup-message" id="popup-message">
+            <div style="font-size:2.8rem; font-weight:700; margin-bottom:12px;">
+                Esta é uma ação irreversível!
+            </div>
+            <div style="font-size:1.7rem; font-weight:400;">
+                Você tem certeza que deseja excluir o <%= typeof entity !== 'undefined' ? entity : 'item' %>?
+            </div>
+        </div>
+        <div class="popup-buttons">
+            <%- include('../components/buttons', {
+                placeholder: "Cancelar",
+                type: "button",
+                variant: "Red",
+                id: typeof cancelId !=='undefined' ? cancelId : "popup-cancel-btn"
+            }) %>
+            <%- include('../components/buttons', {
+                placeholder: "Confirmar",
+                type: "button",
+                variant: "GreenBorder",
+                id: typeof confirmId !=='undefined' ? confirmId : "popup-confirm-btn",
+                onclick: typeof onConfirm !== 'undefined' ? onConfirm : ''
+            }) %>
+        </div>
+    </div>
+</div>
+
+<script src="/scripts/confirmationPopUp.js"></script>

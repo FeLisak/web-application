@@ -1,0 +1,27 @@
+<style>
+  <%- include('../css/header.css') %>
+</style>
+
+<header>
+  <div class="logo-container" onclick="window.location.href='/inspections'">
+    <img id="prefix-logo-img" src="/images/prefix-logo.png" alt="Logo" />
+    <img id="ipt-logo-img" src="/images/ipt-logo.png" alt="Logo" />
+  </div>
+  <div class="screen-mode-container">
+    <i id="theme-icon" class="bi bi-moon"></i>
+  </div>
+  <% if (isUserLoggedIn === true) { %>
+    <div class="user-container" id="user-container">
+      <p><%= username %></p>
+      <div class="user-menu-popup" id="user-menu-popup">
+        <%- include('user-menu', {
+          items: [
+            { icon: 'bi-pencil-square', text: 'Alterar Senha', onclick: "window.location='/forgotpassword'" },
+            { icon: 'bi-box-arrow-right', text: 'Sair', danger: true, onclick: "window.location='/logout'" }
+          ]
+        }) %>
+      </div>
+    </div>
+  <% } %>
+  <script src="/scripts/header.js"></script>
+</header>

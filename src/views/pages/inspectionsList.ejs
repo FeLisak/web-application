@@ -1,0 +1,69 @@
+<% var isAdmin = typeof isAdmin !== 'undefined' ? isAdmin : (user && user.isAdmin); %>
+<style>
+  <%- include('../css/style.css') %><%- include('../css/lists.css') %>
+</style>
+
+<div class="container">
+  <div class="content">
+    <div class="title">
+      <a href="/admin" class="back-link">
+        <i class="bi bi-arrow-left-square back-icon"></i>
+      </a>
+      Lista de Inspeções
+    </div>
+    <div class="table-container">
+      <div class="search-input">
+        <div class="search-wrapper">
+          <%- include('../components/search', { hasStatus: true }) %>
+        </div>
+        <% if (isAdmin) { %>
+        <a href="/inspectionForm" class="plus-link">
+          <i class="bi bi-plus-circle"></i>
+        </a>
+        <% } %>
+      </div>
+      <div class="scrollable-table-content">
+        <%- include('../components/tableHeader', { title: 'Nome da inspeção', hasStatus: true, sortId: 'sort-inspection-title', sortColumn: 'data-title' }) %>
+        <div class="table-content" id="inspections-table-content">
+          <% inspections.forEach(function(inspection) { %>
+            <div class="inspection-row"
+              data-title="<%= (inspection.title_inspection || '').toString().toLowerCase() %>"
+              data-cep="<%= (inspection.cep_inspection_address || '').toString().toLowerCase() %>"
+              data-type="<%= (inspection.name_inspection_type || '').toString().toLowerCase() %>"
+              data-status="<%= (inspection.name_inspection_status || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim() %>">
+              <%- include('../components/tableAtribute', {
+                title: inspection.title_inspection,
+                description: `${(inspection.cep_inspection_address || '').replace(/^(\d{5})(\d{3})$/, '$1-$2')} | Inspeção ${inspection.name_inspection_type}`,
+                hasStatus: true,
+                status: inspection.name_inspection_status,
+                onClickAction: `window.location.href = '/buildings/${inspection.id_inspection}'`,
+                inspection_id: inspection.id_inspection,
+                showDownload: true,
+                variant: !isAdmin ? 'Visualize' : 'Default'
+              }) %>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../components/confirmationPopUp', {
+  id: "delete-confirm-popup",
+  cancelId: "popup-cancel-btn",
+  confirmId: "popup-confirm-btn",
+  entity: "inspeção",
+  onConfirm: "deleteSelectedInspection()"
+}) %>
+<%- include('../components/downloadPopUp', {
+    id: "download-popup",
+    cancelId: "download-popup-cancel-btn",
+    confirmId: "download-popup-confirm-btn",
+    onDownload: "downloadReport()"
+}) %>
+<%- include('../components/toast') %>
+
+
+<script src="/scripts/toast.js"></script>
+<script src="/scripts/inspectionsList.js"></script>

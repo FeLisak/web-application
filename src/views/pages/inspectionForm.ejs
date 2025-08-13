@@ -1,0 +1,189 @@
+<style>
+    <%- include('../css/style.css') %><%- include('../css/inspectionForm.css') %>
+</style>
+<script>
+    const userList = <%- JSON.stringify(userList) %>;
+    const savedCoordinatorId = "<%= inspection ? inspection.id_coordinator : '' %>";
+</script>
+
+<%
+const canEditStatus = isAdmin || isCoordinator;
+%>
+
+<div class="inspection-form-container">
+    <form class="inspection-form" method="POST" enctype="multipart/form-data" action="/api/v1/inspections/create">
+        <% if (address && address.id_inspection_address) { %>
+            <input type="hidden" name="id_inspection_address" value="<%= address.id_inspection_address %>">
+            <% } %>
+                <div class="inspection-form-row">
+                    <%- include('../components/input.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                        placeholder: 'Título da Inspeção' , name: 'title_inspection' , value: inspection ?
+                        inspection.title_inspection : '' }) %>
+                </div>
+                <div class="inspection-form-row">
+                    <%- include('../components/input.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                        placeholder: 'Nome da construção' , name: 'name_building_inspection' , value: inspection ?
+                        inspection.name_building_inspection : '' }) %>
+                        <div class="date-input-wrapper">
+                            <input type="date" name="start_date_inspection"
+                                class="input-text <%= isAdmin ? '' : ' unabled' %>" placeholder="Data de início"
+                                value="<%= inspection && inspection.start_date_inspection ? inspection.start_date_inspection.toISOString().split('T')[0] : '' %>"
+                                <%=isAdmin ? '' : 'disabled' %>
+                            >
+                            <i class="bi bi-calendar-event calendar-custom-icon"></i>
+                        </div>
+                </div>
+                <div class="inspection-form-row">
+                    <%- include('../components/dropdown.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                        name: 'id_inspection_type' , id: 'id_inspection_type' , placeholder: 'Tipo de Inspeção' ,
+                        multiple: false, options: typeList.map(type=> ({ value: type.id_inspection_type, label:
+                        type.name_inspection_type
+                        })),
+                        value: inspection ? inspection.id_inspection_type : '',
+                        disabled: !isAdmin
+                        }) %>
+                        <%- include('../components/dropdown.ejs', { variant: canEditStatus ? 'Default' : 'Unabled' ,
+                            name: 'id_inspection_status' , id: 'id_inspection_status' , placeholder: 'Status' ,
+                            multiple:false, options: statusList.map(status=> ({ value: status.id_inspection_status,
+                            label:
+                            status.name_inspection_status })),
+                            value: inspection ? inspection.id_inspection_status : '',
+                            disabled: !canEditStatus
+                            }) %>
+                            <%- include('../components/dropdown.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                                name: 'id_project' , id: 'id_project' , placeholder: 'Projeto' , options:
+                                projectList.map(proj=> ({ value: proj.id_project, label:
+                                proj.title_project })),
+                                multiple: false,
+                                value: inspection ? inspection.id_project : '',
+                                disabled: !isAdmin
+                                }) %>
+                </div>
+                <div class="inspection-form-row">
+                    <% if (isAdmin) { %>
+                        <div class="popup-trigger-wrapper">
+                            <button type="button" class="btn default" id="open-inspectors-popup">
+                                Selecionar Inspetores
+                            </button>
+                            <input type="hidden" name="id_user_inspection" id="id_user_inspection_hidden"
+                                value="<%= inspection && inspection.id_user_inspection ? inspection.id_user_inspection.join(',') : '' %>">
+                            <div id="selected-inspectors-list" style="margin-top: 8px;"></div>
+                        </div>
+                        <div id="inspectors-popup" class="popup-overlay" style="display: none;">
+                            <div class="popup-content">
+                                <h3>Selecione os Inspetores</h3>
+                                <div class="checkbox-list">
+                                    <% userList.forEach(user=> { %>
+                                        <label>
+                                            <input type="checkbox" class="inspector-checkbox"
+                                                value="<%= user.id_app_user %>" <%=inspection &&
+                                                inspection.id_user_inspection?.includes(user.id_app_user) ? 'checked'
+                                                : '' %> >
+                                            <%= user.name_app_user %>
+                                        </label>
+                                        <% }) %>
+                                </div>
+                                <div class="popup-actions" style="margin-top: 12px;">
+                                    <button type="button" class="btn gray"
+                                        id="popup-cancel-inspectors">Cancelar</button>
+                                    <button type="button" class="btn green" id="popup-save-inspectors">Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inspection-form-row">
+
+                            <%- include('../components/dropdown.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                                name: 'id_coordinator' , id: 'id_coordinator' , placeholder: 'Selecione o coordenador' ,
+                                multiple: false, options: userList .filter(user=>
+                                Array.isArray(inspection?.id_user_inspection)
+                                ? inspection.id_user_inspection.includes(user.id_app_user)
+                                : inspection?.id_user_inspection == user.id_app_user
+                                )
+                                .map(user => ({
+                                value: user.id_app_user,
+                                label: user.name_app_user
+                                })),
+                                value: inspection ? inspection.id_coordinator : '',
+                                disabled: !isAdmin
+                                }) %>
+                        </div>
+                        <% } %>
+                </div>
+                <div class="inspection-form-row">
+                    <%- include('../components/input.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                        placeholder: 'CEP' , name: 'cep' , value: address ? address.cep_inspection_address : '' }) %>
+                </div>
+                <div class="inspection-form-row">
+                    <div class="flex-grow">
+                        <%- include('../components/input.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                            placeholder: 'Logradouro' , name: 'street' , value: address ?
+                            address.street_inspection_address : '' }) %>
+                    </div>
+                    <div class="input-small">
+                        <%- include('../components/input.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                            placeholder: 'Número' , name: 'number' , value: address ? address.number_inspection_address
+                            : '' }) %>
+                    </div>
+                </div>
+                <div class="inspection-form-row">
+                    <%- include('../components/input.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                        placeholder: 'Bairro' , name: 'neighborhood' , value: address ?
+                        address.neighborhood_inspection_address : '' }) %>
+                        <%- include('../components/input.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                            placeholder: 'Rereferência' , name: 'complement' , value: address ?
+                            address.reference_inspection_address : '' }) %>
+                </div>
+                <div class="inspection-form-row">
+                    <div class="flex-grow">
+                        <%- include('../components/input.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                            placeholder: 'Cidade' , name: 'city' , value: address ? address.city_inspection_address : 'Cidade não encontrada!'
+                            }) %>
+                    </div>
+                    <div class="input-small">
+                        <%- include('../components/dropdown.ejs', { variant: isAdmin ? 'Default' : 'Unabled' ,
+                            name: 'state' , id: 'state' , placeholder: 'UF' , options: [ { value: '' , label: 'UF' },
+                            ...['SP','RJ','MG','RS','SC','PR','ES','BA','PE','CE','GO','DF','MT','MS','AM','PA','MA','PB','RN','AL','SE','PI','RO','TO','AC','AP','RR']
+                            .map(uf=> ({ value: uf, label: uf }))
+                            ],
+                            value: address ? address.state_inspection_address : '',
+                            disabled: !isAdmin,
+                            multiple: false
+                            }) %>
+                    </div>
+                </div>
+                <% if (isAdmin) { %>
+                    <div class="file-upload-block">
+                        <label class="file-upload-label">Planta/Croqui</label>
+                        <div class="file-upload-area">
+                            <input type="file" name="floorplant" accept=".jpg,.png" <%=!isAdmin ? 'disabled' : '' %>>
+                            <i class="bi bi-paperclip"></i>
+                        </div>
+                        <span class="file-info">(Formato .jpg ou .png máx 2mb)</span>
+                        <div class="file-upload-label" id="file-title"></div>
+                        <div id="floorplan-preview-container" style="margin-top: 16px;">
+                            
+                        </div>
+                    </div>
+                    <% } else { %>
+                        <label class="file-upload-label">Planta/Croqui</label>
+                        <div id="floorplan-preview-container" style="margin-top: 16px;">
+                            Carregando imagem...
+                        </div>
+                        <% } %>
+                            <div class="buttons">
+                                <div>
+                                    <%- include('../components/buttons.ejs', { variant: 'RedBorder' ,
+                                        placeholder: 'Cancelar' , type: 'button' , disabled: false,
+                                        onclick: "window.location.href='/inspections'" }) %>
+                                </div>
+                                <div>
+                                    <%- include('../components/buttons.ejs', { variant: canEditStatus ? 'Green' : 'Unabled' ,
+                                        placeholder: 'Salvar' , type: 'submit' , disabled: !canEditStatus }) %>
+                                </div>
+                            </div>
+    </form>
+</div>
+
+<%- include('../components/toast.ejs') %>
+    <script src="/scripts/toast.js"></script>
+    <script src="/scripts/inspectionForm.js"></script>
